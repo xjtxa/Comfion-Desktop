@@ -7,7 +7,7 @@ Comfion 的 Windows x64 主程序发布仓库。[下载最新版本](https://git
 
 1. [下载并运行完整安装包 Comfion-Setup.exe](https://github.com/xjtxa/Comfion-Desktop/releases/latest/download/Comfion-Setup.exe)。0.3.3 起只需这一个文件，包含程序和 .NET 桌面运行库，可以离线安装。
 2. 首次安装选空目录。已有 Comfion 发布版可从托盘退出后选择原安装目录升级，不改变个人数据位置。语音输入等内嵌网页功能另需 [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
-3. 安装后程序会自动启动，以后也可双击安装目录内的 `Start.cmd`。在应用内配置模型服务商和密钥。首次使用本地语音识别时需要联网获取模型。
+3. 0.3.5 起，安装后程序会自动启动，以后在 Windows 开始菜单搜索 **Comfion** 即可。也可双击安装目录内的 `Start.cmd`。首次使用本地语音识别时需要联网获取模型。
 
 ## 更新与备份
 
@@ -19,3 +19,9 @@ Comfion 的 Windows x64 主程序发布仓库。[下载最新版本](https://git
 
 备份时请先退出 Comfion，然后备份整个安装目录。Windows 凭据受当前账户保护；
 换电脑后可能需要重新填写密钥和登录插件。这个发行版不包含跨电脑的聊天或记忆同步服务。
+
+## 卸载或重装
+
+在 Windows「设置 → 应用 → 已安装的应用」找到 **Comfion**，点「卸载」。默认只卸载程序，并移除快捷方式和应用登记；以后运行完整安装包会优先使用保留数据的原目录。若需同时清除角色、聊天、记忆、模型和工作区，勾选删除数据并再次确认。不会卸载系统 WebView2、其他程序使用的共享组件，或删除安装目录顶层的无关文件。
+
+从 0.3.4 或更早版本通过应用内更新、或手动解压 ZIP 的用户：在「设置 → 软件更新」点一次「添加到开始菜单和已安装的应用」即可，无需重装。安装包尚未代码签名，请从上述官方 GitHub 发布页下载，不要关闭 Windows 安全功能。
