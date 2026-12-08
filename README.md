@@ -3,19 +3,25 @@
 Comfion 的 Windows x64 主程序发布仓库。[下载最新版本](https://github.com/xjtxa/Comfion-Desktop/releases/latest)。
 插件单独安装；QQ 和小屋均不随主程序分发。[插件仓库](https://github.com/xjtxa/Comfion-Plugins)。
 
+使用 QQ：在「插件」页打开下载目录，安装 **QQ 聊天**。升级插件无需先卸载，原配置和聊天记录会保留。插件不附带 QQ 客户端、OneBot 网关或登录账号。
+
+无需安装插件即可使用角色聊天、长期记忆、附件、后台任务和语音输入。DSH 自带的联网搜索与 Exa、Tavily 插件是不同来源；后两者都未启用时仍可使用模型支持的原生搜索。朗读回复的语音输出与语音输入不同，需要相应的 TTS 插件和配置。
+
 ## 首次启动
 
 1. [下载并运行完整安装包 Comfion-Setup.exe](https://github.com/xjtxa/Comfion-Desktop/releases/latest/download/Comfion-Setup.exe)。0.3.3 起只需这一个文件，包含程序和 .NET 桌面运行库，可以离线安装。
-2. 首次安装选空目录。已有 Comfion 发布版可从托盘退出后选择原安装目录升级，不改变个人数据位置。语音输入等内嵌网页功能另需 [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。
-3. 0.3.5 起，安装后程序会自动启动，以后在 Windows 开始菜单搜索 **Comfion** 即可。也可双击安装目录内的 `Start.cmd`。首次使用本地语音识别时需要联网获取模型。
+2. 首次安装选空目录。0.3.7 起，可分别勾选「添加到开始菜单」和「创建桌面快捷方式」，两项都可不选。安装后自动启动，始终可从 Windows「已安装的应用」卸载。已有发布版可从托盘退出后选择原目录升级，不改变数据位置。
+3. 不想安装？[下载免安装 ZIP](https://github.com/xjtxa/Comfion-Desktop/releases/latest/download/Comfion-Portable-win-x64.zip)，**完整解压，然后双击根目录的 `Comfion.exe`**。便携版不登记到 Windows，不创建快捷方式。两个版本的设置页均只负责更新。旧的 `Start.cmd` 入口仍可用。
 
-手动解压 ZIP 不会自动创建快捷方式。要放到桌面，右键解压目录中的 `client\out\Comfion.Agent.exe`，选「显示更多选项 → 发送到 → 桌面快捷方式」。不要把 EXE 本身移到桌面。
+语音输入等内嵌网页功能另需 [WebView2 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。首次使用本地语音识别时需要联网获取模型。
 
 ## 更新与备份
 
 在「设置 → 软件更新」中检查新版本，再点击「更新并重启」。从 0.3.2 起，只下载主程序和有变更的运行组件；不支持分段下载时退回完整 ZIP。0.3.1 升级到新版需要最后下载一次完整 ZIP。数据留在原安装位置；
 更新不解压覆盖整个安装目录，不会重新导入角色或重装插件。更新前请完成正在运行的任务。
 不要将本发行包覆盖到旧版非 DSH 程序或开发工作区。
+
+能检查到新版但下载超时？不必先卸载。先从托盘退出 Comfion，运行上面的完整安装包，选择**原安装目录**覆盖升级即可；角色、聊天和记忆仍在原位置。
 
 旧版自动更新若在 `dsh-experimental-inspector` 等深层目录提示找不到文件，请从托盘退出，使用 0.3.4 或更新的完整安装包选择原目录。不需要开启 Windows 长路径策略。
 
@@ -28,4 +34,4 @@ Comfion 的 Windows x64 主程序发布仓库。[下载最新版本](https://git
 
 在 Windows「设置 → 应用 → 已安装的应用」找到 **Comfion**，点「卸载」。默认只卸载程序，并移除快捷方式和应用登记；以后运行完整安装包会优先使用保留数据的原目录。若需同时清除角色、聊天、记忆、模型和工作区，勾选删除数据并再次确认。不会卸载系统 WebView2、其他程序使用的共享组件，或删除安装目录顶层的无关文件。
 
-从 0.3.4 或更早版本通过应用内更新、或手动解压 ZIP 的用户：在「设置 → 软件更新」点一次「添加到开始菜单和已安装的应用」即可，无需重装。安装包尚未代码签名，请从上述官方 GitHub 发布页下载，不要关闭 Windows 安全功能。
+要把便携版改为安装版，从托盘退出后，运行完整安装包并选择同一个解压目录即可。以前点过「添加到开始菜单和已安装的应用」的副本已经登记，仍请从 Windows 卸载。安装包尚未代码签名，请从上述官方 GitHub 发布页下载，不要关闭 Windows 安全功能。
